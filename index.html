@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>20/11 – Class 7A Wishes</title>
+
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{
+        background:linear-gradient(135deg,#ffe6f2,#fff2f8);
+        display:flex;justify-content:center;align-items:center;
+        min-height:100vh;padding:20px;
+    }
+    .card{
+        width:100%;max-width:480px;
+        background:white;
+        border-radius:26px;
+        padding:24px;
+        text-align:center;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+        position:relative;
+        overflow:hidden;
+    }
+    .flower{
+        position:fixed;
+        top:-10px;
+        font-size:18px;
+        animation:fall 5s linear infinite;
+        opacity:0.8;
+    }
+    @keyframes fall{
+        0%{transform:translateY(0) rotate(0);}
+        100%{transform:translateY(110vh) rotate(360deg);}
+    }
+    .avatar{
+        width:180px;height:180px;border-radius:50%;
+        border:6px solid #ffd0e8;
+        object-fit:cover;margin:20px auto;
+    }
+    .title{
+        font-size:26px;font-weight:700;color:#333;margin-bottom:6px;
+    }
+    .sub{
+        font-size:16px;color:#777;margin-bottom:18px;
+    }
+    .msg-box{
+        background:#fff4fa;
+        padding:16px;border-radius:14px;
+        font-size:16px;color:#555;
+        line-height:1.5;
+        text-align:justify;
+        margin-bottom:20px;
+    }
+    audio{
+        width:100%;margin-top:10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <h3 style="color:#d63384; font-weight:700;">20/11 – Class 7A</h3>
+
+    <img src="background.jpg" class="avatar" />
+
+    <div class="title">Dear Teacher Lý</div>
+    <div class="sub">With love and gratitude</div>
+
+    <div class="msg-box">
+        Dear Teacher, <br><br>
+        7A class wishes you good health, happiness, and success.
+        Thank you for always inspiring us with your kindness, dedication,
+        and passion for teaching. <br><br>
+        Happy Vietnamese Teachers’ Day!
+    </div>
+
+    <h3 style="color:#0057ff; margin-top:10px;">🎵 Special Song for You</h3>
+    <audio controls>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script>
+function createFlower(){
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random()*100+"vw";
+    flower.style.animationDuration = 4 + Math.random()*4 + "s";
+    document.body.appendChild(flower);
+    setTimeout(()=>{ flower.remove(); }, 8000);
+}
+setInterval(createFlower, 500);
+</script>
+
+</body>
+</html>
